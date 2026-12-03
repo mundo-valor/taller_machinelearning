@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller: Valuación Inmobiliaria Inteligente: Predicción y Explicabilidad con Machine Learning | Escuela de Valuación Miguel Camacaro</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        /* PALETA TALLER ML: slate -> azul petróleo | emerald -> naranja | teal/cyan -> turquesa */
+        tailwind.config = {
+            theme: { extend: { colors: {
+                slate: { 50:'#f2f7f9',100:'#e1ecf0',200:'#c6dae1',300:'#9fbcc8',400:'#7096a6',500:'#4f7587',600:'#3a5a6b',700:'#274558',750:'#1e3a4c',800:'#153044',900:'#0d2433',950:'#071a26' },
+                emerald: { 50:'#fff7ed',100:'#ffedd5',200:'#fed7aa',300:'#fdba74',400:'#fb9a4b',500:'#f08a3a',600:'#e07226',700:'#c2581a',800:'#9a4518',900:'#7c3a17',950:'#431c0a' },
+                teal: { 300:'#6fd6df',400:'#3cc3d0',500:'#22a9b8',950:'#07323a' },
+                cyan: { 300:'#7fdfe8',400:'#2fb6c4',500:'#1a9aa9',900:'#0a3a42',950:'#052a31' }
+            } } }
+        }
+    </script>
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Desactivar flechas del details nativo */
+        details > summary { list-style: none; outline: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] summary ~ * { animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideDown {
+            0% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        details[open] summary .icono-flecha { transform: rotate(180deg); }
+        
+        /* Protección básica de interacción coherente con script de referencia */
+        .no-select { user-select: none; -webkit-user-select: none; }
+
+        /* Estilo general scrollbar dark */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #071a26; }
+        ::-webkit-scrollbar-thumb { background: #274558; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3a5a6b; }
+
+        /* Efecto Glow sutil para tarjetas */
+        .card-glow:hover {
+            box-shadow: 0 10px 25px -5px rgba(240, 138, 58, 0.18), 0 8px 10px -6px rgba(240, 138, 58, 0.12);
+        }
+    </style>
+</head>
+<body class="text-slate-200 font-sans antialiased min-h-screen relative pb-16 no-select bg-slate-900" oncontextmenu="return false;">
+
+    <!-- FONDOS CON TRATAMIENTO DE VISIBILIDAD Y MALLA SUTIL -->
+    <div class="fixed inset-0 z-[-2] bg-slate-950"></div>
+    <div class="fixed inset-0 z-[-1] bg-gradient-to-b from-slate-900 via-slate-800/90 to-slate-950 opacity-95"></div>
+
+    <!-- NAVEGACIÓN SUPERIOR CON LOGOS Y TITULO PROMINENTE -->
+    <nav class="w-full bg-slate-900/95 border-b border-slate-700/80 backdrop-blur-md sticky top-0 z-40 transition-all duration-300 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <!-- Fila superior: Logo Gris + Título Grande Centrado + Logo Blanco -->
+            <div class="flex items-center justify-between gap-4 pb-3 border-b border-slate-800/70">
+                <!-- Logo Izquierdo: Gris metálico circular (LOGO EVMC) -->
+                <div class="flex items-center">
+                    <img src="logo_evmc.png" 
+                         onerror="this.onerror=null; this.src='logo_evmc.png';"
+                         alt="Escuela de Valuación Miguel Camacaro" 
+                         class="h-14 md:h-16 w-14 md:w-16 object-contain rounded-full drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)] border border-slate-600/60 p-0.5 bg-slate-800/40">
+                </div>
+
+                <!-- Centro: Título Grande y Prominente -->
+                <div class="text-center flex-1 px-2">
+                    <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white uppercase drop-shadow-md">
+                        Escuela de Valuación <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Miguel Camacaro</span>
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-slate-400 tracking-wider font-semibold uppercase hidden sm:block">
+                        Ciencia de la Valuación • Ciencia de Datos • Inteligencia Artificial Generativa
+                    </p>
+                </div>
+
+                <!-- Logo Derecho: Logo Blanco (Miguel Camacaro Ediciones) -->
+                <div class="flex items-center">
+                    <img src="logo_mce.png" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/120x60/ffffff/0f172a?text=Logo+MCE';" 
+                         alt="Miguel Camacaro Ediciones" 
+                         class="h-12 md:h-14 object-contain bg-white rounded-lg p-1 drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)] border border-slate-300">
+                </div>
+            </div>
+
+            <!-- Fila inferior: Enlaces de navegación y Botones de acción -->
+            <div class="pt-2.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-semibold">
+                <div class="flex items-center gap-2 sm:gap-3 flex-wrap justify-center">
+                    <a href="#presentacion" class="text-slate-300 hover:text-white transition py-1 px-2 rounded hover:bg-slate-800">Presentación</a>
+                    <a href="#facilitador" class="text-slate-300 hover:text-white transition py-1 px-2 rounded hover:bg-slate-800">Facilitador</a>
+                    <a href="#videos" class="text-slate-300 hover:text-emerald-400 transition py-1 px-2 rounded hover:bg-slate-800 flex items-center gap-1.5">
+                        <i class="fa-brands fa-youtube text-red-500"></i> Videos
+                    </a>
+                    <a href="#evaluacion" class="text-slate-300 hover:text-purple-400 transition py-1 px-2 rounded hover:bg-slate-800 flex items-center gap-1.5">
+                        <i class="fa-solid fa-clipboard-question text-purple-400"></i> Evaluación
+                    </a>
+                    <a href="#material" class="text-slate-300 hover:text-amber-400 transition py-1 px-2 rounded hover:bg-slate-800 flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-pdf text-amber-500"></i> Material (Lectura)
+                    </a>
+                    <a href="#ejercicios" class="text-slate-300 hover:text-emerald-400 transition py-1 px-2 rounded hover:bg-slate-800 flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-excel text-emerald-400"></i> Ejercicios
+                    </a>
+                    <a href="#herramientas" class="text-slate-300 hover:text-cyan-400 transition py-1 px-2 rounded hover:bg-slate-800 flex items-center gap-1.5">
+                        <i class="fa-solid fa-screwdriver-wrench text-cyan-400"></i> Ecosistema de Herramientas
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+                    <a href="https://forms.gle/GqmS1JcMXztUE8iy9" target="_blank" 
+                       class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-md transition transform hover:-translate-y-0.5 border border-emerald-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-ticket"></i> Reservar Cupo
+                    </a>
+                    <a href="https://paypal.me/spilimcurso" target="_blank" 
+                       class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md transition transform hover:-translate-y-0.5 border border-blue-400 flex items-center gap-1.5"
+                       title="Donar para el proyecto y herramientas libres">
+                        <i class="fa-brands fa-paypal"></i> Donar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ENCABEZADO / HERO SECTION -->
+    <header id="presentacion" class="max-w-6xl mx-auto px-4 pt-8 pb-16 md:pt-12 md:pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            
+            <div class="lg:col-span-7 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Taller Intensivo On Line • Convocatoria Abierta
+                </div>
+                
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                    Valuación Inmobiliaria Inteligente: <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
+                        Predicción y Explicabilidad con <em>Machine Learning</em>
+                    </span>
+                </h1>
+                
+                <p class="text-base sm:text-lg text-slate-300 mb-5 leading-relaxed font-medium">
+                    <strong class="text-emerald-400">¿Quieres dar el primer paso hacia el futuro de la valuación sin fórmulas mágicas ni promesas vacías?</strong>
+                </p>
+                
+                <p class="text-sm text-slate-400 mb-8 leading-relaxed">
+                    Una guía práctica, estructurada y honesta para aplicar <em>Machine Learning</em> en valuaciones masivas (AVM): estándares europeos (ESSVM), Random Forest, XGBoost y SHAP para abrir la «caja negra» y justificar cada valor. Serán 4 horas intensivas con 6 herramientas web que funcionan desde el navegador, en un grupo reducido a 10 participantes. No necesitas programar ni ser experto en matemáticas: solo tus conocimientos base de valuación y las ganas de evolucionar en tu práctica profesional.
+                </p>
+
+                <!-- Tarjetas resumen con fecha abierta -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 text-left">
+                    <div class="bg-slate-800/80 border border-slate-700/80 p-3 rounded-xl">
+                        <span class="text-xs text-slate-400 block"><i class="fa-regular fa-calendar-check text-emerald-400 mr-1"></i> Fecha</span>
+                        <strong class="text-sm text-white">Convocatoria Abierta</strong>
+                        <span class="text-[10px] text-emerald-400 block font-medium">Próxima Edición</span>
+                    </div>
+                    <div class="bg-slate-800/80 border border-slate-700/80 p-3 rounded-xl">
+                        <span class="text-xs text-slate-400 block"><i class="fa-regular fa-clock text-emerald-400 mr-1"></i> Horario</span>
+                        <strong class="text-sm text-white">14:00 - 18:00 h</strong>
+                        <span class="text-[10px] text-slate-400 block">Hora Madrid</span>
+                    </div>
+                    <div class="bg-slate-800/80 border border-slate-700/80 p-3 rounded-xl">
+                        <span class="text-xs text-slate-400 block"><i class="fa-solid fa-hourglass-half text-emerald-400 mr-1"></i> Duración</span>
+                        <strong class="text-sm text-white">4 Horas</strong>
+                        <span class="text-[10px] text-slate-400 block">Concentradas</span>
+                    </div>
+                    <div class="bg-slate-800/80 border border-slate-700/80 p-3 rounded-xl">
+                        <span class="text-xs text-slate-400 block"><i class="fa-solid fa-chalkboard-user text-emerald-400 mr-1"></i> Modalidad</span>
+                        <strong class="text-sm text-white">100% Online</strong>
+                        <span class="text-[10px] text-slate-400 block">En Vivo + Recursos</span>
+                    </div>
+                </div>
+
+                <!-- Botones CTA -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="https://forms.gle/GqmS1JcMXztUE8iy9" target="_blank" 
+                       class="bg-emerald-600 hover:bg-emerald-500 text-white px-7 py-3.5 rounded-xl font-extrabold shadow-xl shadow-emerald-950/70 transition transform hover:-translate-y-0.5 border border-emerald-400 flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-clipboard-check text-lg"></i> Reservar mi Cupo Ahora
+                    </a>
+                    <a href="#herramientas" 
+                       class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 hover:text-white px-6 py-3.5 rounded-xl font-bold shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-screwdriver-wrench text-cyan-400"></i> Ver Ecosistema de Herramientas
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Tarjeta Visual / Imagen Publicitaria del Taller (Promoción 2026.jpg) -->
+            <div class="lg:col-span-5">
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-700/90 bg-slate-800/90 p-2.5 group">
+                    <div class="relative overflow-hidden rounded-xl bg-slate-950">
+                        <img src="promocion_2026.jpg" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x340/0f172a/10b981?text=Taller+Muestras+Mercado+Inmobiliario';" 
+                             alt="Publicidad Taller Valuación Inmobiliaria Inteligente: Predicción y Explicabilidad con Machine Learning" 
+                             class="w-full h-auto object-cover transform group-hover:scale-102 transition duration-500">
+                    </div>
+                    
+                    <!-- Botón interactivo: Preguntas Frecuentes (FAQ) en PDF solo lectura -->
+                    <div class="mt-2.5">
+                        <button onclick="abrirDocumento('Preguntas_frecuentes.pdf', 'Preguntas Frecuentes (FAQ) - Taller')" 
+                                class="w-full py-3 px-4 bg-slate-900/90 hover:bg-emerald-950/70 border border-slate-700 hover:border-emerald-500/60 rounded-xl flex items-center justify-between text-xs sm:text-sm font-bold text-slate-200 hover:text-emerald-300 transition duration-200 shadow-md group/faq">
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-question text-emerald-400 text-base group-hover/faq:scale-110 transition-transform"></i>
+                                <span>Preguntas Frecuentes (FAQ)</span>
+                            </span>
+                            <span class="flex items-center gap-1.5 text-[11px] text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded-md border border-emerald-500/40">
+                                <i class="fa-solid fa-file-pdf"></i> Ver PDF <i class="fa-solid fa-arrow-right text-[10px] ml-0.5"></i>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- SECCIÓN DEL FACILITADOR -->
+    <section id="facilitador" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-24">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- Perfil del Facilitador con Foto Profesor1.png -->
+            <div class="md:col-span-7 bg-slate-800/80 border border-slate-700 rounded-2xl shadow-xl p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start text-center sm:text-left">
+                <div class="relative flex-shrink-0">
+                    <img src="foto_profesor.png" 
+                         onerror="this.onerror=null; this.src='foto_profesor.png';" 
+                         alt="Prof. M.Sc. Miguel Camacaro Pérez" 
+                         class="w-32 h-32 md:w-40 md:h-40 rounded-2xl object-cover object-top shadow-xl border-2 border-emerald-500/60 bg-slate-900">
+                    <span class="absolute -bottom-2 -right-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">
+                        SOITAVE #495
+                    </span>
+                </div>
+                
+                <div class="flex-1">
+                    <span class="text-emerald-400 text-xs font-bold uppercase tracking-widest block mb-1">Facilitador del Taller</span>
+                    <h2 class="text-2xl font-bold text-white mb-1">Prof. M.Sc. Miguel Camacaro Pérez</h2>
+                    <h3 class="text-slate-400 font-medium mb-3 text-xs">Fundador de la Escuela de Valuación Miguel Camacaro</h3>
+                    
+                    <p class="text-slate-300 text-sm leading-relaxed mb-3">
+                        Ingeniero Civil (Universidad de Los Andes), Máster of Science en Gerencia de la Construcción (UCLA - University of Florida) y Especialista en Valuación de Activos con más de cuatro décadas de trayectoria profesional, pericial y académica.
+                    </p>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Pionero en Iberoamérica en la integración sinérgica de la <span class="text-emerald-400 font-semibold">Ciencia de la Valuación</span>, la <span class="text-teal-300 font-semibold">Ciencia de Datos</span>, la <span class="text-cyan-300 font-semibold">Inferencia Estadística</span> y los entornos de Inteligencia Artificial Generativa aplicados a bienes inmuebles.
+                    </p>
+
+                    <div class="pt-3 border-t border-slate-700/70 flex flex-wrap items-center gap-4 text-xs">
+                        <a href="mailto:info@mcamacaroediciones.com" class="text-slate-300 hover:text-emerald-400 transition flex items-center gap-1.5 font-medium">
+                            <i class="fa-solid fa-envelope text-emerald-400"></i> info@mcamacaroediciones.com
+                        </a>
+                        <span class="text-slate-600">|</span>
+                        <span class="text-slate-400"><i class="fa-solid fa-globe text-slate-500 mr-1"></i> Madrid - Internacional</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manifiesto: La Semilla hacia el futuro -->
+            <div class="md:col-span-5 bg-gradient-to-br from-slate-800/90 to-slate-900 border border-slate-700 rounded-2xl shadow-xl p-8 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs uppercase font-extrabold tracking-wider text-emerald-400">Visión de Vanguardia</span>
+                            <h3 class="text-lg font-bold text-white leading-snug">Una semilla hacia el futuro de la valuación</h3>
+                        </div>
+                    </div>
+                    
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Este espacio formativo no busca limitarse a los modelos lineales tradicionales: es una invitación formal a <strong>elevar el estándar profesional</strong>, despertar el espíritu investigativo y dominar los flujos de trabajo analíticos que marcan el presente y futuro de nuestra disciplina.
+                    </p>
+                    
+                    <blockquote class="border-l-2 border-emerald-500 pl-3 py-1.5 my-3 text-xs italic text-slate-300 bg-slate-950/40 rounded-r">
+                        «El método comparativo del mercado alcanza su máxima precisión cuando integramos la ciencia de la valuación, la ciencia de datos y el potencial transformador de la inteligencia artificial generativa.»
+                    </blockquote>
+                </div>
+
+                <div class="pt-4 mt-2 border-t border-slate-700/80">
+                    <a href="https://forms.gle/GqmS1JcMXztUE8iy9" target="_blank" 
+                       class="w-full block text-center bg-slate-700 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-lg transition text-xs border border-slate-600 hover:border-emerald-500">
+                        Inscribirse al Taller <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECCIÓN 1: VIDEOS (FUNDAMENTACIÓN TEÓRICA VISUAL Y RIGUROSA) -->
+    <!-- ========================================================================= -->
+    <section id="videos" class="max-w-6xl mx-auto px-4 mb-16 scroll-mt-24">
+        <div class="mb-8 border-b border-slate-800 pb-4">
+            <span class="text-red-400 text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                <i class="fa-brands fa-youtube text-red-500 text-base"></i> Sección 1 • Videoteca Teórica
+            </span>
+            <h2 class="text-3xl font-extrabold text-white mt-1">Fundamentación Teórica Visual y Rigurosa</h2>
+            <p class="text-slate-400 text-sm mt-1">
+                Accede a las video-cápsulas del taller para asimilar el flujo completo: desde el estándar AVM europeo hasta la explicabilidad con SHAP. Haz clic sobre cada imagen para reproducir directamente en YouTube.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Video 1 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-lg transition duration-300 card-glow flex flex-col justify-between">
+                <div>
+                    <a href="https://youtu.be/5xrUt9K0J2Y" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-video">
+                        <img src="miniaturas/tema_1.jpg" 
+                             onerror="this.onerror=null; this.src='https://img.youtube.com/vi/5xrUt9K0J2Y/hqdefault.jpg'"
+                             alt="Modelos de Valuación Automatizados (AVMs)" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-transparent transition"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-14 h-14 rounded-full bg-red-600/90 text-white flex items-center justify-center text-xl shadow-2xl group-hover:scale-110 transition group-hover:bg-red-500">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </span>
+                        </div>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-bold px-2 py-0.5 rounded border border-slate-700">YouTube</span>
+                    </a>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between text-xs text-emerald-400 font-semibold mb-2">
+                            <span>MÓDULO TEÓRICO 01</span>
+                            <span><i class="fa-solid fa-landmark mr-1"></i>Estándar AVM</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 leading-snug">Modelos de Valuación Automatizados (AVMs)</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Estándar AVM en la banca hipotecaria y el marco europeo (ESSVM, EBA GLOM, CRR3), con las métricas de auditoría empírica de los modelos.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-5 pt-0">
+                    <a href="https://youtu.be/5xrUt9K0J2Y" target="_blank" 
+                       class="w-full bg-slate-700/80 hover:bg-red-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 border border-slate-600 hover:border-red-500">
+                        <i class="fa-brands fa-youtube text-sm"></i> Ver Video en YouTube
+                    </a>
+                </div>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-lg transition duration-300 card-glow flex flex-col justify-between">
+                <div>
+                    <a href="https://youtu.be/jW33kGCNYxE" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-video">
+                        <img src="miniaturas/tema_2.jpg" 
+                             onerror="this.onerror=null; this.src='https://img.youtube.com/vi/jW33kGCNYxE/hqdefault.jpg'"
+                             alt="Machine Learning: El Blueprint Completo" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-transparent transition"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-14 h-14 rounded-full bg-red-600/90 text-white flex items-center justify-center text-xl shadow-2xl group-hover:scale-110 transition group-hover:bg-red-500">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </span>
+                        </div>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-bold px-2 py-0.5 rounded border border-slate-700">YouTube</span>
+                    </a>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between text-xs text-emerald-400 font-semibold mb-2">
+                            <span>MÓDULO TEÓRICO 02</span>
+                            <span><i class="fa-solid fa-sitemap mr-1"></i>Blueprint ML</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 leading-snug">Machine Learning: El Blueprint Completo</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            El flujo completo del aprendizaje automático, desde el procesamiento de datos hasta los algoritmos predictivos.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-5 pt-0">
+                    <a href="https://youtu.be/jW33kGCNYxE" target="_blank" 
+                       class="w-full bg-slate-700/80 hover:bg-red-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 border border-slate-600 hover:border-red-500">
+                        <i class="fa-brands fa-youtube text-sm"></i> Ver Video en YouTube
+                    </a>
+                </div>
+            </div>
+
+            <!-- Video 3 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-lg transition duration-300 card-glow flex flex-col justify-between">
+                <div>
+                    <a href="https://youtu.be/OY0SZCK4PLM" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-video">
+                        <img src="miniaturas/tema_3.jpg" 
+                             onerror="this.onerror=null; this.src='https://img.youtube.com/vi/OY0SZCK4PLM/hqdefault.jpg'"
+                             alt="Algoritmo Random Forest" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-transparent transition"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-14 h-14 rounded-full bg-red-600/90 text-white flex items-center justify-center text-xl shadow-2xl group-hover:scale-110 transition group-hover:bg-red-500">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </span>
+                        </div>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-bold px-2 py-0.5 rounded border border-slate-700">YouTube</span>
+                    </a>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between text-xs text-emerald-400 font-semibold mb-2">
+                            <span>MÓDULO TEÓRICO 03</span>
+                            <span><i class="fa-solid fa-tree mr-1"></i>Random Forest</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 leading-snug">Algoritmo Random Forest</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            El bosque algorítmico aplicado a la valuación inmobiliaria masiva (AVM): precisión predictiva y sensibilidad espacial.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-5 pt-0">
+                    <a href="https://youtu.be/OY0SZCK4PLM" target="_blank" 
+                       class="w-full bg-slate-700/80 hover:bg-red-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 border border-slate-600 hover:border-red-500">
+                        <i class="fa-brands fa-youtube text-sm"></i> Ver Video en YouTube
+                    </a>
+                </div>
+            </div>
+
+            <!-- Video 4 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-lg transition duration-300 card-glow flex flex-col justify-between">
+                <div>
+                    <a href="https://youtu.be/i-_e4M3N4vY" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-video">
+                        <img src="miniaturas/tema_4.jpg" 
+                             onerror="this.onerror=null; this.src='https://img.youtube.com/vi/i-_e4M3N4vY/hqdefault.jpg'"
+                             alt="Algoritmo XGBoost" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-transparent transition"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-14 h-14 rounded-full bg-red-600/90 text-white flex items-center justify-center text-xl shadow-2xl group-hover:scale-110 transition group-hover:bg-red-500">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </span>
+                        </div>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-bold px-2 py-0.5 rounded border border-slate-700">YouTube</span>
+                    </a>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between text-xs text-emerald-400 font-semibold mb-2">
+                            <span>MÓDULO TEÓRICO 04</span>
+                            <span><i class="fa-solid fa-bolt mr-1"></i>XGBoost</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 leading-snug">Algoritmo XGBoost</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            El dominio de XGBoost: origen, anatomía y aplicación de la Inteligencia Artificial Explicable en la valuación inmobiliaria.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-5 pt-0">
+                    <a href="https://youtu.be/i-_e4M3N4vY" target="_blank" 
+                       class="w-full bg-slate-700/80 hover:bg-red-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 border border-slate-600 hover:border-red-500">
+                        <i class="fa-brands fa-youtube text-sm"></i> Ver Video en YouTube
+                    </a>
+                </div>
+            </div>
+
+            <!-- Video 5 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-lg transition duration-300 card-glow flex flex-col justify-between">
+                <div>
+                    <a href="https://youtu.be/VSzKbP0a9wY" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-video">
+                        <img src="miniaturas/tema_5.jpg" 
+                             onerror="this.onerror=null; this.src='https://img.youtube.com/vi/VSzKbP0a9wY/hqdefault.jpg'"
+                             alt="Inteligencia Artificial Explicable – XAI (SHAP)" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-transparent transition"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-14 h-14 rounded-full bg-red-600/90 text-white flex items-center justify-center text-xl shadow-2xl group-hover:scale-110 transition group-hover:bg-red-500">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </span>
+                        </div>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-bold px-2 py-0.5 rounded border border-slate-700">YouTube</span>
+                    </a>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between text-xs text-emerald-400 font-semibold mb-2">
+                            <span>MÓDULO TEÓRICO 05</span>
+                            <span><i class="fa-solid fa-magnifying-glass-chart mr-1"></i>SHAP · XAI</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 leading-snug">Inteligencia Artificial Explicable – XAI (SHAP)</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            El plano del valor: SHAP y la deconstrucción de la inteligencia artificial para fundamentar cada valuación, global e individual.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-5 pt-0">
+                    <a href="https://youtu.be/VSzKbP0a9wY" target="_blank" 
+                       class="w-full bg-slate-700/80 hover:bg-red-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 border border-slate-600 hover:border-red-500">
+                        <i class="fa-brands fa-youtube text-sm"></i> Ver Video en YouTube
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- BLOQUE ESTRATÉGICO: EVALUACIÓN INTERACTIVA (ESTADÍSTICA INMOBILIARIA) -->
+    <!-- ========================================================================= -->
+    <section id="evaluacion" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-24">
+        <div class="bg-gradient-to-br from-slate-800/95 via-slate-900 to-purple-950/60 border border-purple-500/40 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+            <!-- Resplandores decorativos sutiles -->
+            <div class="absolute -right-20 -top-20 w-64 h-64 bg-purple-500/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div class="lg:col-span-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-purple-950/80 border border-purple-400/40 text-purple-300 text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-4">
+                        <i class="fa-solid fa-graduation-cap text-purple-400"></i> Concurso Formativo • 12 Peldaños
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3 leading-tight">
+                        El Desafío del Tasador: <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-300 to-emerald-400">Machine Learning para Valuadores</span>
+                    </h2>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                        Consolida lo aprendido en los videos antes de avanzar al material de lectura y las herramientas. Supera 12 peldaños en cuatro niveles de dificultad aplicando algoritmos de aprendizaje automático a la valuación inmobiliaria y de activos. No hay reloj: es un estudio reflexivo, a tu ritmo.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs text-slate-300">
+                        <span class="bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                            <i class="fa-solid fa-layer-group text-purple-400"></i> 4 Niveles de Dificultad
+                        </span>
+                        <span class="bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb text-amber-400"></i> Comodines 50:50 y Pista
+                        </span>
+                        <span class="bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                            <i class="fa-solid fa-chart-pie text-emerald-400"></i> Hasta 10.000 pts
+                        </span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 flex flex-col items-center justify-center bg-slate-950/60 border border-slate-700/80 rounded-2xl p-6 text-center shadow-inner">
+                    <div class="w-16 h-16 rounded-2xl bg-purple-900/50 border border-purple-500/50 text-purple-300 flex items-center justify-center text-3xl mb-4 shadow-lg">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-1">Concurso Interactivo</h3>
+                    <p class="text-xs text-slate-400 mb-5">
+                        12 peldaños con puntuación, comodines y reporte de desempeño exportable (.txt, .csv o PDF).
+                    </p>
+                    <a href="https://mundo-valor.github.io/1juego_MachineLearning/" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold py-3.5 px-5 rounded-xl shadow-lg shadow-purple-950/80 transition transform hover:-translate-y-0.5 border border-purple-400/60 flex items-center justify-center gap-2 text-xs sm:text-sm">
+                        <i class="fa-solid fa-play"></i> Iniciar el Desafío
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECCIÓN 2: MATERIAL (DOCUMENTOS PDF - SOLO LECTURA EN LÍNEA) -->
+    <!-- ========================================================================= -->
+    <section id="material" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-24">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 border-b border-slate-800 pb-4 gap-4">
+            <div>
+                <span class="text-amber-400 text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-amber-500 text-base"></i> Sección 2 • Material Didáctico en PDF (Solo Lectura)
+                </span>
+                <h2 class="text-3xl font-extrabold text-white mt-1">Material y Guías Metodológicas del Taller</h2>
+                <p class="text-slate-400 text-sm mt-1">
+                    Consulta las presentaciones de los cinco temas y las normas de referencia en nuestro visor integrado en pantalla completa (descarga deshabilitada).
+                </p>
+            </div>
+            <span class="text-xs text-amber-400 bg-amber-950/50 px-3 py-1.5 rounded-lg border border-amber-600/40 flex items-center gap-1.5">
+                <i class="fa-solid fa-shield-halved"></i> Solo Lectura en Pantalla
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <details open class="bg-slate-800/80 border border-slate-700 rounded-xl shadow-lg overflow-hidden group h-fit">
+                <summary class="flex justify-between items-center p-5 cursor-pointer bg-slate-800 hover:bg-slate-750 transition border-b border-slate-700/60">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-emerald-900/40 text-emerald-400 w-10 h-10 rounded-lg flex items-center justify-center text-lg border border-emerald-500/30">
+                            <i class="fa-solid fa-chalkboard"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white">Presentaciones de los Temas</h3>
+                            <span class="text-[11px] text-slate-400">Un documento por cada video</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300 icono-flecha"></i>
+                </summary>
+                
+                <div class="p-4 bg-slate-900/60 flex flex-col gap-2">
+                    <button onclick="abrirDocumento('pdf/tema_1_avms.pdf', 'Estándar AVM')" 
+                            class="flex items-center justify-between p-3 bg-slate-800 hover:bg-emerald-950/40 border border-slate-700 hover:border-emerald-500/50 rounded-lg transition text-left w-full group/btn">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-file-pdf text-emerald-400 text-xl"></i>
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200 group-hover/btn:text-white block">1. Estándar AVM: Banca Hipotecaria y Marco Europeo</span>
+                                <span class="text-[10px] text-slate-400">AVM, EBA GLOM, CRR3 y European AVM Alliance</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-book-open-reader text-slate-500 group-hover/btn:text-emerald-400 text-sm"></i>
+                    </button>
+
+                    <button onclick="abrirDocumento('pdf/tema_2_machine_learning.pdf', 'Machine Learning: El Blueprint Completo')" 
+                            class="flex items-center justify-between p-3 bg-slate-800 hover:bg-emerald-950/40 border border-slate-700 hover:border-emerald-500/50 rounded-lg transition text-left w-full group/btn">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-file-pdf text-emerald-400 text-xl"></i>
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200 group-hover/btn:text-white block">2. Machine Learning: El Blueprint Completo</span>
+                                <span class="text-[10px] text-slate-400">Enfoques, pipeline de datos, algoritmos y métricas</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-book-open-reader text-slate-500 group-hover/btn:text-emerald-400 text-sm"></i>
+                    </button>
+
+                    <button onclick="abrirDocumento('pdf/tema_3_random_forest.pdf', 'Random Forest: El Bosque Algorítmico')" 
+                            class="flex items-center justify-between p-3 bg-slate-800 hover:bg-emerald-950/40 border border-slate-700 hover:border-emerald-500/50 rounded-lg transition text-left w-full group/btn">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-file-pdf text-emerald-400 text-xl"></i>
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200 group-hover/btn:text-white block">3. Random Forest: El Bosque Algorítmico</span>
+                                <span class="text-[10px] text-slate-400">Ensamblaje, ventajas, límites y GRF espacial</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-book-open-reader text-slate-500 group-hover/btn:text-emerald-400 text-sm"></i>
+                    </button>
+
+                    <button onclick="abrirDocumento('pdf/tema_4_xgboost.pdf', 'XGBoost: Valuación en la Era del Algoritmo')" 
+                            class="flex items-center justify-between p-3 bg-slate-800 hover:bg-emerald-950/40 border border-slate-700 hover:border-emerald-500/50 rounded-lg transition text-left w-full group/btn">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-file-pdf text-emerald-400 text-xl"></i>
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200 group-hover/btn:text-white block">4. XGBoost: Valuación en la Era del Algoritmo</span>
+                                <span class="text-[10px] text-slate-400">Boosting, hiperparámetros y pipeline AVM</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-book-open-reader text-slate-500 group-hover/btn:text-emerald-400 text-sm"></i>
+                    </button>
+
+                    <button onclick="abrirDocumento('pdf/tema_5_xai_shap.pdf', 'El Plano del Valor: SHAP (XAI)')" 
+                            class="flex items-center justify-between p-3 bg-slate-800 hover:bg-emerald-950/40 border border-slate-700 hover:border-emerald-500/50 rounded-lg transition text-left w-full group/btn">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-file-pdf text-emerald-400 text-xl"></i>
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200 group-hover/btn:text-white block">5. El Plano del Valor: SHAP (XAI)</span>
+                                <span class="text-[10px] text-slate-400">Valores de Shapley, tarjeta CAMA y submercados</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-book-open-reader text-slate-500 group-hover/btn:text-emerald-400 text-sm"></i>
+                    </button>
+                </div>
+            </details>
+
+            <details open class="bg-slate-800/80 border border-slate-700 rounded-xl shadow-lg overflow-hidden group h-fit">
+                <summary class="flex justify-between items-center p-5 cursor-pointer bg-slate-800 hover:bg-slate-750 transition border-b border-slate-700/60">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-cyan-900/40 text-cyan-400 w-10 h-10 rounded-lg flex items-center justify-center text-lg border border-cyan-500/30">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white">Normas y Estándares</h3>
+                            <span class="text-[11px] text-slate-400">Marco normativo de referencia</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300 icono-flecha"></i>
+                </summary>
+                
+                <div class="p-4 bg-slate-900/60 flex flex-col gap-2">
+                    <button onclick="abrirDocumento('pdf/estandar_aev.pdf', 'Estándar AVM · AEV (España, 2019)')" 
+                            class="flex items-center justify-between p-3 bg-slate-800 hover:bg-cyan-950/40 border border-slate-700 hover:border-cyan-500/50 rounded-lg transition text-left w-full group/btn">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-file-pdf text-cyan-400 text-xl"></i>
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200 group-hover/btn:text-white block">Estándar AVM · AEV (2019)</span>
+                                <span class="text-[10px] text-slate-400">Valoración de inmuebles mediante modelos automatizados</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-book-open-reader text-slate-500 group-hover/btn:text-cyan-400 text-sm"></i>
+                    </button>
+
+                    <button onclick="abrirDocumento('pdf/estandar_eaa.pdf', 'European Standards for Statistical Valuation Methods · EAA')" 
+                            class="flex items-center justify-between p-3 bg-slate-800 hover:bg-cyan-950/40 border border-slate-700 hover:border-cyan-500/50 rounded-lg transition text-left w-full group/btn">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-file-pdf text-cyan-400 text-xl"></i>
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200 group-hover/btn:text-white block">European Standards · EAA</span>
+                                <span class="text-[10px] text-slate-400">3.ª edición, vigente desde marzo de 2022 (inglés)</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-book-open-reader text-slate-500 group-hover/btn:text-cyan-400 text-sm"></i>
+                    </button>
+
+                    <button onclick="abrirDocumento('pdf/estandar_iaao.pdf', 'Standard on Automated Valuation Models · IAAO')" 
+                            class="flex items-center justify-between p-3 bg-slate-800 hover:bg-cyan-950/40 border border-slate-700 hover:border-cyan-500/50 rounded-lg transition text-left w-full group/btn">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-file-pdf text-cyan-400 text-xl"></i>
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200 group-hover/btn:text-white block">Standard on AVMs · IAAO</span>
+                                <span class="text-[10px] text-slate-400">Revisado en julio de 2018 (inglés)</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-book-open-reader text-slate-500 group-hover/btn:text-cyan-400 text-sm"></i>
+                    </button>
+
+                    <button onclick="abrirDocumento('pdf/estandar_ivs.pdf', 'International Valuation Standards · IVS 2025')" 
+                            class="flex items-center justify-between p-3 bg-slate-800 hover:bg-cyan-950/40 border border-slate-700 hover:border-cyan-500/50 rounded-lg transition text-left w-full group/btn">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-file-pdf text-cyan-400 text-xl"></i>
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200 group-hover/btn:text-white block">International Valuation Standards · IVS</span>
+                                <span class="text-[10px] text-slate-400">Vigente desde el 31 de enero de 2025 (inglés)</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-book-open-reader text-slate-500 group-hover/btn:text-cyan-400 text-sm"></i>
+                    </button>
+                </div>
+            </details>
+
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECCIÓN 3: EJERCICIOS Y DATASETS DEL TALLER (ARCHIVOS DESCARGABLES) -->
+    <!-- ========================================================================= -->
+    <section id="ejercicios" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-24">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 border-b border-slate-800 pb-4 gap-4">
+            <div>
+                <span class="text-emerald-400 text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                    <i class="fa-solid fa-file-excel text-emerald-400 text-base"></i> Sección 3 • Recursos Prácticos Descargables
+                </span>
+                <h2 class="text-3xl font-extrabold text-white mt-1">Ejercicios y Datasets del Taller</h2>
+                <p class="text-slate-400 text-sm mt-1">
+                    Descarga las hojas de cálculo y bases de datos reales en formatos Excel (.xlsx) y CSV para ejecutar los ejercicios prácticos y alimentar las herramientas del ecosistema.
+                </p>
+            </div>
+            <span class="text-xs text-slate-400 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 flex-shrink-0">
+                <i class="fa-solid fa-download text-emerald-400 mr-1.5"></i> Descarga Directa
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Ejercicio 1 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 shadow-xl card-glow flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-file-excel"></i>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-500/30">
+                            .XLSX
+                        </span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">1. Prueba_Normal.xlsx</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                        Muestra de prueba para verificación de normalidad, ajuste de histograma y cálculo de frecuencias relativas y acumuladas.
+                    </p>
+                </div>
+                <a href="1. Prueba_Normal.xlsx" download 
+                   class="w-full bg-emerald-700/80 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 border border-emerald-500 shadow-md">
+                    <i class="fa-solid fa-download"></i> Descargar Ejercicio 1
+                </a>
+            </div>
+
+            <!-- Ejercicio 2 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 shadow-xl card-glow flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-file-excel"></i>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-500/30">
+                            .XLSX
+                        </span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">2. Prueba_saneamiento.xlsx</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                        Base de comparables para aplicar protocolos de detección de datos atípicos y saneamiento muestral según Chauvenet y Boxplot.
+                    </p>
+                </div>
+                <a href="2. Prueba_saneamiento.xlsx" download 
+                   class="w-full bg-emerald-700/80 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 border border-emerald-500 shadow-md">
+                    <i class="fa-solid fa-download"></i> Descargar Ejercicio 2
+                </a>
+            </div>
+
+            <!-- Ejercicio 3 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 shadow-xl card-glow flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-950/70 border border-cyan-500/40 text-cyan-400 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-file-csv"></i>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400 bg-cyan-950/60 px-2.5 py-1 rounded-full border border-cyan-500/30">
+                            .CSV
+                        </span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">3. Prueba_Normal100 csv.csv</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                        Dataset con 100 observaciones inmobiliarias para validar el Teorema del Límite Central y contrastes estadísticos continuos.
+                    </p>
+                </div>
+                <a href="3. Prueba_Normal100 csv.csv" download 
+                   class="w-full bg-cyan-700/80 hover:bg-cyan-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 border border-cyan-500 shadow-md">
+                    <i class="fa-solid fa-download"></i> Descargar Dataset 3
+                </a>
+            </div>
+
+            <!-- Ejercicio 4 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 shadow-xl card-glow flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-file-excel"></i>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-500/30">
+                            .XLSX
+                        </span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">4. Prueba_Multivariable50.xlsx</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                        Muestra multivariada de 50 registros para correlaciones bivariadas, matrices de dispersión y análisis de atributos de inmuebles.
+                    </p>
+                </div>
+                <a href="4. Prueba_Multivariable50.xlsx" download 
+                   class="w-full bg-emerald-700/80 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 border border-emerald-500 shadow-md">
+                    <i class="fa-solid fa-download"></i> Descargar Ejercicio 4
+                </a>
+            </div>
+
+            <!-- Ejercicio 5 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 shadow-xl card-glow flex flex-col justify-between md:col-span-2 lg:col-span-2">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-950/70 border border-cyan-500/40 text-cyan-400 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-file-csv"></i>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400 bg-cyan-950/60 px-2.5 py-1 rounded-full border border-cyan-500/30">
+                            .CSV (Econometría)
+                        </span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">5. Base_econometria.csv</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                        Base de datos preparada con variables continuas y categóricas para cargar en la herramienta EconometricVal Pro y calibrar modelos de regresión lineal múltiple conformes con la norma ABNT NBR 14653-2.
+                    </p>
+                </div>
+                <a href="5. Base_econometria.csv" download 
+                   class="w-full bg-cyan-700/80 hover:bg-cyan-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 border border-cyan-500 shadow-md">
+                    <i class="fa-solid fa-download"></i> Descargar Base Econométrica 5 (.csv)
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECCIÓN 4: ECOSISTEMA DE HERRAMIENTAS ESPECIALIZADAS -->
+    <!-- ========================================================================= -->
+    <section id="herramientas" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-24">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 border-b border-slate-800 pb-4 gap-4">
+            <div>
+                <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                    <i class="fa-solid fa-screwdriver-wrench text-cyan-400 text-base"></i> Sección 4 • Plataformas Prácticas
+                </span>
+                <h2 class="text-3xl font-extrabold text-white mt-1">Ecosistema de herramientas especializadas</h2>
+                <p class="text-slate-400 text-sm mt-1">
+                    Seis herramientas de trabajo para recorrer el flujo completo del taller: diagnóstico estadístico, econometría, Random Forest, XGBoost, SHAP y el simulador SHAP-CAMA. Todas funcionan directamente desde el navegador. Como exhibición, se incluye además el Pipeline Multimodelo en un archivo descargable. Haz clic en las capturas o en los botones para abrir o descargar cada herramienta.
+                </p>
+            </div>
+            <a href="https://mundo-valor.github.io" target="_blank" class="text-xs text-slate-400 hover:text-white transition flex items-center gap-1.5 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 flex-shrink-0">
+                <i class="fa-brands fa-github text-slate-300"></i> Mundo-Valor Hub
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Herramienta 01 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col justify-between">
+                <div>
+                    <a href="https://mundo-valor.github.io/analisisestadistico_muestrasmercado/" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] border-b border-slate-700/70">
+                        <img src="herramientas/herramienta_1_estadistica.png" 
+                             alt="Análisis Estadístico Descriptivo de Muestras" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/0 transition"></div>
+                        <div class="absolute top-3 left-3 bg-cyan-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded border border-cyan-400">
+                            01. Diagnóstico estadístico
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <span class="bg-cyan-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1">
+                                Abrir Aplicación <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </span>
+                        </div>
+                    </a>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-white mb-2 leading-tight">Análisis Estadístico Descriptivo de Muestras</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Punto de partida del ecosistema: diagnóstico estadístico de la muestra de mercado antes de modelar. Tendencia central, dispersión, histogramas automáticos y contrastes de normalidad, calculados en local.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-5 pt-0">
+                    <a href="https://mundo-valor.github.io/analisisestadistico_muestrasmercado/" target="_blank" 
+                       class="w-full bg-cyan-600/80 hover:bg-cyan-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 border border-cyan-400 shadow-md">
+                        <i class="fa-solid fa-chart-column"></i> Abrir Diagnóstico Estadístico
+                    </a>
+                </div>
+            </div>
+
+            <!-- Herramienta 02 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col justify-between">
+                <div>
+                    <a href="https://mundo-valor.github.io/modoloest-inferencial/" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] border-b border-slate-700/70">
+                        <img src="herramientas/herramienta_2_econometria.png" 
+                             alt="Análisis Econométrico de Muestras de Mercado" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/0 transition"></div>
+                        <div class="absolute top-3 left-3 bg-teal-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded border border-teal-400">
+                            02. Econometría
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <span class="bg-teal-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1">
+                                Abrir Laboratorio <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </span>
+                        </div>
+                    </a>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-white mb-2 leading-tight">Análisis Econométrico de Muestras de Mercado</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Regresión lineal múltiple (MRLM) conforme a la ABNT NBR 14653-2: cargue su muestra, configure transformaciones y obtenga el encuadramiento de fundamentación y precisión, con diagnóstico estocástico. Se ejecuta en el navegador.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-5 pt-0">
+                    <a href="https://mundo-valor.github.io/modoloest-inferencial/" target="_blank" 
+                       class="w-full bg-teal-600/80 hover:bg-teal-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 border border-teal-400 shadow-md">
+                        <i class="fa-solid fa-square-root-variable"></i> Iniciar Laboratorio Econométrico
+                    </a>
+                </div>
+            </div>
+
+            <!-- Herramienta 03 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col justify-between">
+                <div>
+                    <a href="https://mundo-valor.github.io/algoritmo_randomforest/" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] border-b border-slate-700/70">
+                        <img src="herramientas/herramienta_3_random_forest.png" 
+                             alt="Algoritmo Random Forest" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/0 transition"></div>
+                        <div class="absolute top-3 left-3 bg-emerald-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded border border-emerald-400">
+                            03. Random Forest
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1">
+                                Abrir Aplicación <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </span>
+                        </div>
+                    </a>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-white mb-2 leading-tight">Algoritmo Random Forest</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Cientos de árboles de decisión, cada uno entrenado con una muestra distinta, votan por el valor. Cargue su muestra con precio y variables explicativas (.xlsx, .csv o tabla en PDF); el cálculo se ejecuta en el navegador.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-5 pt-0">
+                    <a href="https://mundo-valor.github.io/algoritmo_randomforest/" target="_blank" 
+                       class="w-full bg-emerald-600/80 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 border border-emerald-400 shadow-md">
+                        <i class="fa-solid fa-tree"></i> Abrir Analizador Random Forest
+                    </a>
+                </div>
+            </div>
+
+            <!-- Herramienta 04 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col justify-between">
+                <div>
+                    <a href="https://mundo-valor.github.io/algoritmo_XGBoost/" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] border-b border-slate-700/70">
+                        <img src="herramientas/herramienta_4_xgboost.png" 
+                             alt="Algoritmo XGBoost" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/0 transition"></div>
+                        <div class="absolute top-3 left-3 bg-indigo-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded border border-indigo-400">
+                            04. XGBoost
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <span class="bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1">
+                                Abrir Aplicación <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </span>
+                        </div>
+                    </a>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-white mb-2 leading-tight">Algoritmo XGBoost</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Árboles que se corrigen unos a otros, con regularización explícita: la referencia en precisión sobre datos tabulares. Cargue su muestra (.xlsx, .csv o tabla en PDF); el cálculo se ejecuta en el navegador.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-5 pt-0">
+                    <a href="https://mundo-valor.github.io/algoritmo_XGBoost/" target="_blank" 
+                       class="w-full bg-indigo-600/80 hover:bg-indigo-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 border border-indigo-400 shadow-md">
+                        <i class="fa-solid fa-bolt"></i> Abrir Analizador XGBoost
+                    </a>
+                </div>
+            </div>
+
+            <!-- Herramienta 05 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col justify-between">
+                <div>
+                    <a href="https://mundo-valor.github.io/XAI_SHAP/" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] border-b border-slate-700/70">
+                        <img src="herramientas/herramienta_5_shap.png" 
+                             alt="XAI SHAP" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/0 transition"></div>
+                        <div class="absolute top-3 left-3 bg-purple-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded border border-purple-400">
+                            05. XAI · SHAP
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <span class="bg-purple-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1">
+                                Abrir Aplicación <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </span>
+                        </div>
+                    </a>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-white mb-2 leading-tight">XAI SHAP</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Reparte el valor estimado entre las características del inmueble de forma justa y aditiva. Se entrena un XGBoost como caja negra y se explica con SHAP, tanto en una tasación individual como en el comportamiento global del modelo.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-5 pt-0">
+                    <a href="https://mundo-valor.github.io/XAI_SHAP/" target="_blank" 
+                       class="w-full bg-purple-600/80 hover:bg-purple-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 border border-purple-400 shadow-md">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> Abrir Analizador SHAP
+                    </a>
+                </div>
+            </div>
+
+            <!-- Herramienta 06 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col justify-between">
+                <div>
+                    <a href="https://mundo-valor.github.io/simulador_shapcama/" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] border-b border-slate-700/70">
+                        <img src="herramientas/herramienta_6_simulador_shapcama.png" 
+                             alt="Simulador SHAP-CAMA" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/0 transition"></div>
+                        <div class="absolute top-3 left-3 bg-blue-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded border border-blue-400">
+                            06. Simulador
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1">
+                                Abrir Simulador <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </span>
+                        </div>
+                    </a>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-white mb-2 leading-tight">Simulador SHAP-CAMA</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Cascada SHAP y tarjeta CAMA interactivas: cambie superficie, antigüedad, baños, distrito y otros atributos, y vea cómo valor base + contribuciones = valor predicho. Simulación didáctica; no es una tasación.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-5 pt-0">
+                    <a href="https://mundo-valor.github.io/simulador_shapcama/" target="_blank" 
+                       class="w-full bg-blue-600/80 hover:bg-blue-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 border border-blue-400 shadow-md">
+                        <i class="fa-solid fa-sliders"></i> Abrir Simulador
+                    </a>
+                </div>
+            </div>
+
+            <!-- Herramienta 07: Pipeline Multimodelo (Descargable) -->
+            <div class="bg-slate-800/80 border border-amber-500/40 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col lg:flex-row md:col-span-2 lg:col-span-3">
+                <a href="herramientas/pipeline_multimodelo.rar" download class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] lg:aspect-auto lg:w-1/2 border-b lg:border-b-0 lg:border-r border-slate-700/70">
+                    <img src="herramientas/herramienta_7_multimodelo.png" 
+                         alt="Pipeline Multimodelo de Valuación Inmobiliaria" 
+                         class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/0 transition"></div>
+                    <div class="absolute top-3 left-3 bg-amber-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded border border-amber-400">
+                        Exhibición • Descargable RAR
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <span class="bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> Descargar Aplicación
+                        </span>
+                    </div>
+                </a>
+                <div class="p-5 sm:p-6 flex flex-col justify-between lg:w-1/2">
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-2 leading-tight">Pipeline Multimodelo de Valuación Inmobiliaria</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                            Exhibición del taller: aplicación descargable que entrena y compara XGBoost, Random Forest, MRL, Regresión Cuantílica, SHAP y Análisis Fractal sobre la misma base de datos. Recorre el flujo completo en siete pasos: scraping por tipología, estructura de la base, entrenamiento, explicabilidad SHAP, estimación de un inmueble nuevo, comparación de los cuatro modelos y análisis fractal.
+                        </p>
+                    </div>
+                    <a href="herramientas/pipeline_multimodelo.rar" download 
+                       class="w-full bg-amber-600/80 hover:bg-amber-500 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition duration-200 flex items-center justify-center gap-2 border border-amber-400 shadow-md">
+                        <i class="fa-solid fa-file-zipper"></i> Descargar Herramienta (.rar)
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BANNER DE CIERRE: INSCRIPCIÓN Y RESERVA -->
+    <section class="max-w-5xl mx-auto px-4 mb-20">
+        <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950/80 border border-emerald-500/40 rounded-3xl p-8 sm:p-12 text-center shadow-2xl relative overflow-hidden">
+            <div class="absolute -right-16 -top-16 w-52 h-52 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-16 -bottom-16 w-52 h-52 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <span class="text-emerald-400 font-extrabold text-xs uppercase tracking-widest mb-3 block">
+                Convocatoria Abierta • Máximo 10 Participantes
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-4 leading-tight">
+                «Los datos reflejan la realidad del mercado; <br class="hidden sm:inline">el Machine Learning la traduce en un valor explicable.»
+            </h2>
+            <p class="text-slate-300 text-sm max-w-2xl mx-auto mb-8 leading-relaxed">
+                Reserva tu cupo y sé parte de esta experiencia formativa de frontera técnica con el Prof. M.Sc. Miguel Camacaro Pérez.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="https://forms.gle/GqmS1JcMXztUE8iy9" target="_blank" 
+                   class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-8 py-3.5 rounded-xl shadow-xl shadow-emerald-950/80 transition transform hover:-translate-y-0.5 border border-emerald-400 flex items-center justify-center gap-2.5 text-sm">
+                    <i class="fa-solid fa-pen-nib"></i> Formulario Oficial de Reserva
+                </a>
+                <a href="mailto:info@mcamacaroediciones.com" 
+                   class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-semibold px-6 py-3.5 rounded-xl transition border border-slate-600 text-sm flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-paper-plane text-emerald-400"></i> Solicitar Información por Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+    <footer class="w-full bg-slate-950 border-t border-slate-800 py-10 relative z-10 text-xs text-slate-400">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+            <div>
+                <strong class="text-white font-bold block text-sm mb-1">Escuela de Valuación Miguel Camacaro</strong>
+                <p class="text-slate-500">Ciencia de la Valuación • Ciencia de Datos • Inteligencia Artificial Generativa</p>
+                <p class="text-slate-500 mt-1">&copy; Miguel Camacaro Ediciones. Todos los derechos reservados.</p>
+            </div>
+            
+            <div class="flex items-center gap-4 text-slate-400 flex-wrap justify-center">
+                <a href="#presentacion" class="hover:text-emerald-400 transition">Inicio</a>
+                <span>•</span>
+                <a href="#videos" class="hover:text-emerald-400 transition">Videos</a>
+                <span>•</span>
+                <a href="#evaluacion" class="hover:text-purple-400 transition">Evaluación</a>
+                <span>•</span>
+                <a href="#material" class="hover:text-amber-400 transition">Material (Lectura)</a>
+                <span>•</span>
+                <a href="#ejercicios" class="hover:text-emerald-400 transition">Ejercicios</a>
+                <span>•</span>
+                <a href="#herramientas" class="hover:text-cyan-400 transition">Ecosistema de Herramientas</a>
+                <span>•</span>
+                <a href="https://paypal.me/spilimcurso" target="_blank" class="text-blue-400 hover:underline">Apoyar con Donación</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================================= -->
+    <!-- VISOR MODAL INDIVIDUAL (PANTALLA COMPLETA - SOLO LECTURA, SIN DESCARGA) -->
+    <!-- ========================================================================= -->
+    <div id="visor-modal" class="fixed inset-0 z-50 bg-slate-950/95 hidden flex-col transition-opacity duration-300">
+        <!-- Cabecera del visor sin botón de descarga -->
+        <div class="flex justify-between items-center px-4 md:px-6 py-3 bg-slate-900 border-b border-slate-800 shadow-xl">
+            <div class="flex items-center gap-3 overflow-hidden">
+                <div class="w-8 h-8 rounded bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
+                <h3 id="visor-titulo" class="text-white font-bold text-sm md:text-base truncate">
+                    <span>Documento</span>
+                </h3>
+                <span class="text-[11px] bg-slate-800 text-amber-400 px-2 py-0.5 rounded border border-amber-600/30 hidden sm:inline-flex items-center gap-1">
+                    <i class="fa-solid fa-lock text-[10px]"></i> Solo Lectura
+                </span>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <button onclick="cerrarVisorModal()" class="text-slate-400 hover:text-red-400 transition p-1.5 rounded-lg hover:bg-slate-800 focus:outline-none" title="Cerrar Visor (Esc)">
+                    <i class="fa-solid fa-xmark text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Contenedor del Iframe -->
+        <div class="flex-1 w-full h-full relative bg-slate-900 p-2 md:p-5">
+            <iframe id="visor-iframe" class="w-full h-full rounded-xl shadow-2xl bg-white border border-slate-700" src="" title="Visor de PDF"></iframe>
+        </div>
+    </div>
+
+    <!-- SCRIPT DEL VISOR MODAL (SOLO LECTURA) -->
+    <script>
+        const modal = document.getElementById('visor-modal');
+        const iframe = document.getElementById('visor-iframe');
+        const tituloSpan = document.querySelector('#visor-titulo span');
+
+        function abrirDocumento(rutaArchivo, nombreDocumento) {
+            tituloSpan.innerText = nombreDocumento;
+            iframe.src = rutaArchivo + "#toolbar=0&navpanes=0&scrollbar=1";
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function cerrarVisorModal() {
+            iframe.src = "about:blank";
+            tituloSpan.innerText = "Documento";
+            
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            
+            document.body.style.overflow = 'auto'; 
+        }
+
+        // Cerrar visor modal con la tecla Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape" && !modal.classList.contains('hidden')) {
+                cerrarVisorModal();
+            }
+        });
+    </script>
+</body>
+</html>
