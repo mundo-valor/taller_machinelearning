@@ -542,7 +542,7 @@
                 </span>
                 <h2 class="text-3xl font-extrabold text-white mt-1">Material y Guías Metodológicas del Taller</h2>
                 <p class="text-slate-400 text-sm mt-1">
-                    Consulta las presentaciones de los cinco temas y las normas de referencia en nuestro visor integrado en pantalla completa (descarga deshabilitada).
+                    Consulta las presentaciones y guías prácticas de los temas del taller, así como las normas de referencia en nuestro visor integrado en pantalla completa (descarga deshabilitada).
                 </p>
             </div>
             <span class="text-xs text-amber-400 bg-amber-950/50 px-3 py-1.5 rounded-lg border border-amber-600/40 flex items-center gap-1.5">
@@ -559,8 +559,8 @@
                             <i class="fa-solid fa-chalkboard"></i>
                         </div>
                         <div>
-                            <h3 class="text-base font-bold text-white">Presentaciones de los Temas</h3>
-                            <span class="text-[11px] text-slate-400">Un documento por cada video</span>
+                            <h3 class="text-base font-bold text-white">Presentaciones y Guías de los Temas</h3>
+                            <span class="text-[11px] text-slate-400">Material teórico y práctico paso a paso</span>
                         </div>
                     </div>
                     <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300 icono-flecha"></i>
@@ -622,6 +622,54 @@
                             <div>
                                 <span class="text-sm font-semibold text-slate-200 group-hover/btn:text-white block">5. El Plano del Valor: SHAP (XAI)</span>
                                 <span class="text-[10px] text-slate-400">Valores de Shapley, tarjeta CAMA y submercados</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-book-open-reader text-slate-500 group-hover/btn:text-emerald-400 text-sm"></i>
+                    </button>
+
+                    <button onclick="abrirDocumento('Tema 6 - Métricas_de_Tasación_Masiva.pdf', 'Más Allá del R²: El Tablero de Diagnóstico del Valuador')" 
+                            class="flex items-center justify-between p-3 bg-slate-800 hover:bg-emerald-950/40 border border-slate-700 hover:border-emerald-500/50 rounded-lg transition text-left w-full group/btn">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-file-pdf text-emerald-400 text-xl"></i>
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200 group-hover/btn:text-white block">6. Más Allá del R²: Tablero de Diagnóstico del Valuador</span>
+                                <span class="text-[10px] text-slate-400">Poder predictivo (R², RMSE, MAE, MAPE) y calidad (COD, PRD, Razón Mediana)</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-book-open-reader text-slate-500 group-hover/btn:text-emerald-400 text-sm"></i>
+                    </button>
+
+                    <button onclick="abrirDocumento('Tema 7 -Hiperparametros.pdf', 'El Arte de la Optimización: Ajuste de Hiperparámetros')" 
+                            class="flex items-center justify-between p-3 bg-slate-800 hover:bg-emerald-950/40 border border-slate-700 hover:border-emerald-500/50 rounded-lg transition text-left w-full group/btn">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-file-pdf text-emerald-400 text-xl"></i>
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200 group-hover/btn:text-white block">7. El Arte de la Optimización: Ajuste de Hiperparámetros</span>
+                                <span class="text-[10px] text-slate-400">Subajuste vs. sobreajuste, Grid Search, Random Search, Optuna y validación cruzada</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-book-open-reader text-slate-500 group-hover/btn:text-emerald-400 text-sm"></i>
+                    </button>
+
+                    <button onclick="abrirDocumento('Tema 8 - Entrenamiento_Random Forest.pdf', 'Entrenamiento del Algoritmo Random Forest (Casos Prácticos)')" 
+                            class="flex items-center justify-between p-3 bg-slate-800 hover:bg-emerald-950/40 border border-slate-700 hover:border-emerald-500/50 rounded-lg transition text-left w-full group/btn">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-file-pdf text-emerald-400 text-xl"></i>
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200 group-hover/btn:text-white block">8. Entrenamiento del Algoritmo Random Forest</span>
+                                <span class="text-[10px] text-slate-400">Guía de ajuste de hiperparámetros y 3 casos prácticos (Panamá, Barquisimeto, Miami)</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-book-open-reader text-slate-500 group-hover/btn:text-emerald-400 text-sm"></i>
+                    </button>
+
+                    <button onclick="abrirDocumento('Tema 9 - Entrenamiento XGBoost.pdf', 'Entrenamiento del Algoritmo XGBoost (Casos Prácticos)')" 
+                            class="flex items-center justify-between p-3 bg-slate-800 hover:bg-emerald-950/40 border border-slate-700 hover:border-emerald-500/50 rounded-lg transition text-left w-full group/btn">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-file-pdf text-emerald-400 text-xl"></i>
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200 group-hover/btn:text-white block">9. Entrenamiento del Algoritmo XGBoost</span>
+                                <span class="text-[10px] text-slate-400">Calibración boosting, regularización L2 y 3 casos prácticos (Panamá, Barquisimeto, Miami)</span>
                             </div>
                         </div>
                         <i class="fa-solid fa-book-open-reader text-slate-500 group-hover/btn:text-emerald-400 text-sm"></i>
@@ -948,7 +996,7 @@
                 </div>
             </div>
 
-            <!-- Herramienta 04 (NUEVA: Simulador Random Forest) -->
+            <!-- Herramienta 04 (Simulador Random Forest) -->
             <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col justify-between">
                 <div>
                     <a href="https://mundo-valor.github.io/simulador_randomforest/" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] border-b border-slate-700/70">
@@ -1012,7 +1060,7 @@
                 </div>
             </div>
 
-            <!-- Herramienta 06 (NUEVA: Simulador XGBoost) -->
+            <!-- Herramienta 06 (Simulador XGBoost) -->
             <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col justify-between">
                 <div>
                     <a href="https://mundo-valor.github.io/simulador_XGBoost/" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] border-b border-slate-700/70">
