@@ -143,7 +143,7 @@
                 </p>
                 
                 <p class="text-sm text-slate-400 mb-8 leading-relaxed">
-                    Una guía práctica, estructurada y honesta para aplicar <em>Machine Learning</em> en valuaciones masivas (AVM): estándares europeos (ESSVM), Random Forest, XGBoost y SHAP para abrir la «caja negra» y justificar cada valor. Serán 4 horas intensivas con 6 herramientas web que funcionan desde el navegador, en un grupo reducido a 10 participantes. No necesitas programar ni ser experto en matemáticas: solo tus conocimientos base de valuación y las ganas de evolucionar en tu práctica profesional.
+                    Una guía práctica, estructurada y honesta para aplicar <em>Machine Learning</em> en valuaciones masivas (AVM): estándares europeos (ESSVM), Random Forest, XGBoost y SHAP para abrir la «caja negra» y justificar cada valor. Serán 4 horas intensivas con 8 herramientas web que funcionan desde el navegador, en un grupo reducido a 10 participantes. No necesitas programar ni ser experto en matemáticas: solo tus conocimientos base de valuación y las ganas de evolucionar en tu práctica profesional.
                 </p>
 
                 <!-- Tarjetas resumen con fecha abierta -->
@@ -842,7 +842,7 @@
                 </span>
                 <h2 class="text-3xl font-extrabold text-white mt-1">Ecosistema de herramientas especializadas</h2>
                 <p class="text-slate-400 text-sm mt-1">
-                    Seis herramientas de trabajo para recorrer el flujo completo del taller: diagnóstico estadístico, econometría, Random Forest, XGBoost, SHAP y el simulador SHAP-CAMA. Todas funcionan directamente desde el navegador. Como exhibición, se incluye además el Pipeline Multimodelo en un archivo descargable. Haz clic en las capturas o en los botones para abrir o descargar cada herramienta.
+                    Ocho herramientas de trabajo para recorrer el flujo completo del taller: diagnóstico estadístico, econometría, Random Forest y su simulador de hiperparámetros, XGBoost y su simulador de calibración, SHAP y el simulador SHAP-CAMA. Todas funcionan directamente desde el navegador. Como exhibición, se incluye además el Pipeline Multimodelo en un archivo descargable. Haz clic en las capturas o en los botones para abrir o descargar cada herramienta.
                 </p>
             </div>
             <a href="https://mundo-valor.github.io" target="_blank" class="text-xs text-slate-400 hover:text-white transition flex items-center gap-1.5 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 flex-shrink-0">
@@ -948,7 +948,39 @@
                 </div>
             </div>
 
-            <!-- Herramienta 04 -->
+            <!-- Herramienta 04 (NUEVA: Simulador Random Forest) -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col justify-between">
+                <div>
+                    <a href="https://mundo-valor.github.io/simulador_randomforest/" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] border-b border-slate-700/70">
+                        <img src="Simulador_Randomforest.png" 
+                             alt="Simulador Random Forest: Hiperparámetros" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/0 transition"></div>
+                        <div class="absolute top-3 left-3 bg-emerald-700/90 text-white text-[10px] font-bold px-2 py-0.5 rounded border border-emerald-400">
+                            04. Simulador RF
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1">
+                                Abrir Simulador <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </span>
+                        </div>
+                    </a>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-white mb-2 leading-tight">Simulador Random Forest: Optimización</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Experimente moviendo los hiperparámetros (profundidad, árboles) y observe en el Tablero del Tasador (R², RMSE, MAE, PRD) cómo se manifiestan el subajuste (sesgo) y el sobreajuste (varianza). Simulación didáctica.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-5 pt-0">
+                    <a href="https://mundo-valor.github.io/simulador_randomforest/" target="_blank" 
+                       class="w-full bg-emerald-700/80 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 border border-emerald-400 shadow-md">
+                        <i class="fa-solid fa-sliders"></i> Abrir Simulador Random Forest
+                    </a>
+                </div>
+            </div>
+
+            <!-- Herramienta 05 -->
             <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col justify-between">
                 <div>
                     <a href="https://mundo-valor.github.io/algoritmo_XGBoost/" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] border-b border-slate-700/70">
@@ -957,7 +989,7 @@
                              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/0 transition"></div>
                         <div class="absolute top-3 left-3 bg-indigo-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded border border-indigo-400">
-                            04. XGBoost
+                            05. XGBoost
                         </div>
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
                             <span class="bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1">
@@ -980,7 +1012,39 @@
                 </div>
             </div>
 
-            <!-- Herramienta 05 -->
+            <!-- Herramienta 06 (NUEVA: Simulador XGBoost) -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col justify-between">
+                <div>
+                    <a href="https://mundo-valor.github.io/simulador_XGBoost/" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] border-b border-slate-700/70">
+                        <img src="Simulador_XGBoost.png" 
+                             alt="Simulador XGBoost: Calibración y Métricas" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/0 transition"></div>
+                        <div class="absolute top-3 left-3 bg-indigo-700/90 text-white text-[10px] font-bold px-2 py-0.5 rounded border border-indigo-400">
+                            06. Simulador XGBoost
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <span class="bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1">
+                                Abrir Simulador <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </span>
+                        </div>
+                    </a>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-white mb-2 leading-tight">Simulador XGBoost: Sesgo y Varianza</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Ajuste hiperparámetros (tasa de aprendizaje, profundidad, submuestreo, regularización) y tamaño muestral; evalúe validación cruzada de 5 pliegues, COD, PRD y la brecha frente a MCO. Simulación didáctica.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-5 pt-0">
+                    <a href="https://mundo-valor.github.io/simulador_XGBoost/" target="_blank" 
+                       class="w-full bg-indigo-700/80 hover:bg-indigo-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 border border-indigo-400 shadow-md">
+                        <i class="fa-solid fa-sliders"></i> Abrir Simulador XGBoost
+                    </a>
+                </div>
+            </div>
+
+            <!-- Herramienta 07 -->
             <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col justify-between">
                 <div>
                     <a href="https://mundo-valor.github.io/XAI_SHAP/" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] border-b border-slate-700/70">
@@ -989,7 +1053,7 @@
                              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/0 transition"></div>
                         <div class="absolute top-3 left-3 bg-purple-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded border border-purple-400">
-                            05. XAI · SHAP
+                            07. XAI · SHAP
                         </div>
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
                             <span class="bg-purple-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1">
@@ -1012,7 +1076,7 @@
                 </div>
             </div>
 
-            <!-- Herramienta 06 -->
+            <!-- Herramienta 08 -->
             <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col justify-between">
                 <div>
                     <a href="https://mundo-valor.github.io/simulador_shapcama/" target="_blank" class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] border-b border-slate-700/70">
@@ -1021,7 +1085,7 @@
                              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/0 transition"></div>
                         <div class="absolute top-3 left-3 bg-blue-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded border border-blue-400">
-                            06. Simulador
+                            08. Simulador SHAP-CAMA
                         </div>
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
                             <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1">
@@ -1044,31 +1108,33 @@
                 </div>
             </div>
 
-            <!-- Herramienta 07: Pipeline Multimodelo (Descargable) -->
-            <div class="bg-slate-800/80 border border-amber-500/40 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col lg:flex-row md:col-span-2 lg:col-span-3">
-                <a href="pipeline_multimodelo.rar" download class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] lg:aspect-auto lg:w-1/2 border-b lg:border-b-0 lg:border-r border-slate-700/70">
-                    <img src="Herramienta 7_Multimodelo.png" 
-                         alt="Pipeline Multimodelo de Valuación Inmobiliaria" 
-                         class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
-                    <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/0 transition"></div>
-                    <div class="absolute top-3 left-3 bg-amber-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded border border-amber-400">
-                        Exhibición • Descargable RAR
-                    </div>
-                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
-                        <span class="bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5">
-                            <i class="fa-solid fa-download"></i> Descargar Aplicación
-                        </span>
-                    </div>
-                </a>
-                <div class="p-5 sm:p-6 flex flex-col justify-between lg:w-1/2">
-                    <div>
-                        <h3 class="text-xl font-bold text-white mb-2 leading-tight">Pipeline Multimodelo de Valuación Inmobiliaria</h3>
-                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-                            Exhibición del taller: aplicación descargable que entrena y compara XGBoost, Random Forest, MRL, Regresión Cuantílica, SHAP y Análisis Fractal sobre la misma base de datos. Recorre el flujo completo en siete pasos: scraping por tipología, estructura de la base, entrenamiento, explicabilidad SHAP, estimación de un inmueble nuevo, comparación de los cuatro modelos y análisis fractal.
+            <!-- Herramienta 09: Pipeline Multimodelo (Descargable) -->
+            <div class="bg-slate-800/80 border border-amber-500/40 rounded-2xl overflow-hidden shadow-xl transition duration-300 card-glow flex flex-col justify-between">
+                <div>
+                    <a href="pipeline_multimodelo.rar" download class="block relative group overflow-hidden bg-slate-950 aspect-[16/10] border-b border-slate-700/70">
+                        <img src="Herramienta 7_Multimodelo.png" 
+                             alt="Pipeline Multimodelo de Valuación Inmobiliaria" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/0 transition"></div>
+                        <div class="absolute top-3 left-3 bg-amber-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded border border-amber-400">
+                            Exhibición • Descargable RAR
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <span class="bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5">
+                                <i class="fa-solid fa-download"></i> Descargar Aplicación
+                            </span>
+                        </div>
+                    </a>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-white mb-2 leading-tight">Pipeline Multimodelo de Valuación Inmobiliaria</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Exhibición descargable que entrena y compara XGBoost, Random Forest, MRL, Regresión Cuantílica, SHAP y Análisis Fractal sobre una misma base en siete pasos completos.
                         </p>
                     </div>
+                </div>
+                <div class="px-5 pb-5 pt-0">
                     <a href="pipeline_multimodelo.rar" download 
-                       class="w-full bg-amber-600/80 hover:bg-amber-500 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition duration-200 flex items-center justify-center gap-2 border border-amber-400 shadow-md">
+                       class="w-full bg-amber-600/80 hover:bg-amber-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 border border-amber-400 shadow-md">
                         <i class="fa-solid fa-file-zipper"></i> Descargar Herramienta (.rar)
                     </a>
                 </div>
